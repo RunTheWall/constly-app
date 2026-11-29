@@ -3,6 +3,41 @@
 What is new in each release of Constly. Download the latest at
 [constly.com/download](https://constly.com/download).
 
+## 4.21.0 (2026-11-30)
+
+- Select text and a formatting bar appears beside it: Bold, Italic,
+  Strikethrough, Inline code, Link, a Heading menu and Quote, each showing
+  whether the selection already has it. From the keyboard, ⌘⇧B
+  (Ctrl+Shift+B) moves into it. Settings ▸ Editor ▸ "Formatting bar on
+  selection" turns it off.
+- The Bold, Italic and Inline Code shortcuts toggle: press one again and
+  the mark comes off. New shortcuts: Strikethrough is ⌘⇧X (Ctrl+Shift+X),
+  Quote is ⌘⇧. (Ctrl+Shift+.) and Inline Code is ⌘E (Ctrl+E).
+- Ten more themes, free like everything else in Constly: Catppuccin (Latte
+  and Mocha), One (Light and Dark), Tokyo Night (Light and Night), Gruvbox
+  (Light and Dark) and Solarized (Light and Dark, high contrast). They're
+  in Settings ▸ General ▸ More themes.
+- Math written with `\( \)` and `\[ \]` is drawn as math, in the editor
+  and in exports, so formulas pasted from an AI chat or a LaTeX paper just
+  work. Escaped brackets that aren't math, such as `array\[0\]`, are left
+  alone. Settings ▸ Editor ▸ "Math with \( \) and \[ \]" turns it off.
+- Zoom into a Mermaid diagram, or save it as an SVG file: move the pointer
+  over a diagram and two buttons appear in its corner. Both are in the
+  command palette too.
+- Move table rows and columns with the buttons above the table, or with
+  Option+Shift+Arrow (Alt+Shift+Arrow on Windows and Linux). One Undo puts
+  the table back. The table bar's buttons are icons now.
+- JSON front matter is recognised, like YAML and TOML: shown as a table of
+  fields, kept out of the outline and out of exports.
+- The update dialog shows what's in the update before you click.
+- Task list boxes take the theme's colours and sit level with their text.
+- Constly keeps a recovery copy of unsaved text about every 3 seconds while
+  you type.
+- On Linux, Ctrl+Q quits, and still asks about unsaved work first.
+- First-run setup names the License Agreement, and it's one click away in
+  the Help menu (the ⚙ menu on Windows and Linux).
+- A handful of smaller fixes and polish.
+
 ## 4.15.1 (2026-11-24)
 
 - Fold a section under its heading: rest the pointer on a heading and click
