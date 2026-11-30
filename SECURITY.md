@@ -81,15 +81,15 @@ The signing identities, certificate details and the update key are listed at
 
 ## Software bill of materials
 
-Starting with the release after 4.15.1, each release has a software bill of
-materials in CycloneDX format, attached to the release as two files: one for
-the Rust libraries and one for the JavaScript libraries. They are made from the
-lock files, so they list every library locked for any platform, including ones
-used only while building and ones a given installer does not contain. Nothing
-is removed from the list. A note beside the files gives the counts per
-platform.
-The fonts and other bundled files are listed in the third-party notices inside
-the app.
+Each release from 4.21.0 on has a software bill of materials in CycloneDX
+format: one file for the Rust libraries and one for the JavaScript libraries.
+The Rust file lists every crate locked for any platform, including ones used
+only while building and ones a given installer does not contain. The
+JavaScript file lists the app's production packages and the two build tools
+whose code is in the app. They are available on request: write to
+security@constly.com.
+The same libraries and versions, and the fonts and other bundled files, are
+listed in the third-party notices inside the app.
 
 ## Known open advisories
 
@@ -100,16 +100,15 @@ each is still there.
 | Advisory | Library | Does it affect Constly? | What closes it |
 |---|---|---|---|
 | RUSTSEC-2026-0194, RUSTSEC-2026-0195 | quick-xml 0.38.4 | No. This copy is used only by the citation parser inside the PDF engine, which Constly never calls, so no XML from a document reaches it. | The upstream citation library moving to quick-xml 0.41 or later. |
-| RUSTSEC-2026-0594 | cookie 0.18.1 (in 4.15.1) | No. Only the library's private cookie jar is affected, and that feature is not compiled into Constly. | Already updated in source (cookie 0.18.3). It ships in the next release. |
+| RUSTSEC-2026-0620 | curve25519-dalek 4.1.3 (in 4.21.0) | No. In this version the affected code is compiled only by a nightly Rust compiler, and every Constly installer is built with the stable one. | Already updated in source (curve25519-dalek 5.1.0). It ships in the next release. |
 
 The same tools print warnings for libraries that are unmaintained, unsound or
-withdrawn. Two of those have GitHub advisory ids, so some scanners report them
-as vulnerabilities:
+withdrawn. One of those has a GitHub advisory id, so some scanners report it
+as a vulnerability:
 
 | Advisory | Library | Does it affect Constly? | What closes it |
 |---|---|---|---|
 | RUSTSEC-2024-0429 (GHSA-wrw7-89jp-8q8g) | glib 0.18.5 (Linux only) | No. The advisory is about one iterator type, `VariantStrIter`. Nothing in Constly or in any library it is built from uses that type. | The Linux window toolkit bindings moving to glib 0.20 or later. |
-| RUSTSEC-2026-0486 (GHSA-jh2m-fhpj-3vr7) | rustix 1.1.4 (in 4.15.1) | No. The advisory is about reading extended file attributes with an empty buffer. Constly only writes them, when it unpacks an archive. | Already updated in source (rustix 1.1.6). It ships in the next release. |
 
 ## Fixed vulnerabilities
 
@@ -125,6 +124,11 @@ installer and are not listed. The status is one of two:
 
 | Released | Version | Advisory | What changed | Status |
 |---|---|---|---|---|
+| 2026-11-30 | 4.21.0 | RUSTSEC-2026-0594 | cookie 0.18.1 to 0.18.3 | Not affected. Only the library's private cookie jar was affected, and that feature is not compiled into Constly. |
+| 2026-11-30 | 4.21.0 | RUSTSEC-2026-0486 (GHSA-jh2m-fhpj-3vr7) | rustix 1.1.4 to 1.1.6 | Not affected. The advisory is about reading extended file attributes with an empty buffer. Constly only wrote them, when it unpacked an archive. |
+| 2026-11-30 | 4.21.0 | RUSTSEC-2026-0190 | anyhow 1.0.102 to 1.0.105 | Fixed by update. |
+| 2026-11-30 | 4.21.0 | RUSTSEC-2026-0221 | event-listener 5.4.1 to 5.4.2 | Fixed by update. |
+| 2026-11-30 | 4.21.0 | RUSTSEC-2026-0386 | tokio 1.52.3 to 1.54.1 | Fixed by update. |
 | 2026-11-24 | 4.15.1 | RUSTSEC-2026-0592 | url 2.5.8 to 2.5.9 | Not affected. Nothing in Constly was found to call the affected function. |
 | 2026-11-06 | 4.14.1 | GHSA-w28w-mhc8-qvjv | Tauri updated to 2.12.5 | Not affected. Constly opens none of the channels involved, and using the flaw needs script already running in a Constly window, which the content-security policy and sanitizer are there to stop. |
 | 2026-11-06 | 4.14.1 | GHSA-9g54-6x48-9vpw | tauri-plugin-fs, same update | Not affected. Constly does not load that plugin. |
