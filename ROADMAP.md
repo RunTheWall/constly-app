@@ -6,6 +6,11 @@ shape it is to open an issue, or give a thumbs-up to one that already exists.
 
 ## Recently shipped
 
+- A formatting bar over selected text, ten more themes, Mermaid zoom and Save
+  as SVG, `\( \)` math, JSON front matter, and moving table rows and columns
+  (4.21)
+- Fold a section under its heading, review a file another program changed, a
+  Copy button on code blocks, and `constly export` from a terminal (4.15)
 - Printing on Windows and Linux, through your system's print dialog (4.14)
 - Proxy support for company networks, and settings IT teams can manage with a
   macOS configuration profile or Windows Group Policy (4.13)
