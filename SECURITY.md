@@ -101,6 +101,7 @@ each is still there.
 |---|---|---|---|
 | RUSTSEC-2026-0194, RUSTSEC-2026-0195 | quick-xml 0.38.4 | No. This copy is used only by the citation parser inside the PDF engine, which Constly never calls, so no XML from a document reaches it. | The upstream citation library moving to quick-xml 0.41 or later. |
 | RUSTSEC-2026-0620 | curve25519-dalek 4.1.3 (in 4.21.0) | No. In this version the affected code is compiled only by a nightly Rust compiler, and every Constly installer is built with the stable one. | Already updated in source (curve25519-dalek 5.1.0). It ships in the next release. |
+| GHSA-hrxw-jjj6-2g2j, GHSA-qm7q-q8h9-jg8q | DOMPurify 3.4.17 (in 4.21.0) | No. Both are flaws in one option of the sanitizer, `SAFE_FOR_TEMPLATES`. Constly never switches it on, and neither does the diagram library, the only other code in Constly that calls the sanitizer. | Already updated in source (DOMPurify 3.5.0). It ships in the next release. |
 
 The same tools print warnings for libraries that are unmaintained, unsound or
 withdrawn. One of those has a GitHub advisory id, so some scanners report it
