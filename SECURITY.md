@@ -100,10 +100,6 @@ each is still there.
 | Advisory | Library | Does it affect Constly? | What closes it |
 |---|---|---|---|
 | RUSTSEC-2026-0194, RUSTSEC-2026-0195 | quick-xml 0.38.4 | No. This copy is used only by the citation parser inside the PDF engine, which Constly never calls, so no XML from a document reaches it. | The upstream citation library moving to quick-xml 0.41 or later. |
-| RUSTSEC-2026-0620 | curve25519-dalek 4.1.3 (in 4.21.0) | No. In this version the affected code is compiled only by a nightly Rust compiler, and every Constly installer is built with the stable one. | Already updated in source (curve25519-dalek 5.1.0). It ships in the next release. |
-| GHSA-hrxw-jjj6-2g2j, GHSA-qm7q-q8h9-jg8q | DOMPurify 3.4.17 (in 4.21.0) | No. Both are flaws in one option of the sanitizer, `SAFE_FOR_TEMPLATES`. Constly never switches it on, and neither does the diagram library, the only other code in Constly that calls the sanitizer. | Already updated in source (DOMPurify 3.5.0). It ships in the next release. |
-| RUSTSEC-2026-0650 | serde_json 1.0.150 (in 4.21.0) | Yes, as a crash only. A document whose JSON front matter is built for this flaw can make Constly quit when that document is exported through Pandoc (Word, ODT, RTF, LaTeX or EPUB), and a command-line export (`constly export`) of it can do the same, PDF included. The flaw runs nothing and reads nothing. Until the fix ships, do not export a file you do not trust to those formats, and do not export it from the command line. | Already updated in source (serde_json 1.0.157). It ships in the next release. |
-| RUSTSEC-2026-0649, RUSTSEC-2026-0659 | serde_json 1.0.150 (in 4.21.0) | No. The first needs code that reads a raw JSON value out of an already parsed map, the second a map keyed by true or false. Neither Constly's code nor the libraries it uses do either. | Already updated in source (serde_json 1.0.157). It ships in the next release. |
 
 The same tools print warnings for libraries that are unmaintained, unsound or
 withdrawn. One of those has a GitHub advisory id, so some scanners report it
@@ -118,8 +114,10 @@ as a vulnerability:
 Every advisory our records show a release closed, since 4.12.0, in the
 libraries that are in a Constly installer. Libraries used only to build
 Constly, and libraries that are locked but never built into it, are in no
-installer and are not listed. The status is one of two:
+installer and are not listed. The status is one of three:
 
+- **Affected, fixed.** Constly was affected. The row says how, and the release
+  closed it by updating the library.
 - **Not affected.** We checked, and Constly did not use the affected part. The
   row says why. The library was updated anyway.
 - **Fixed by update.** Closed by updating the library to a fixed version. This
@@ -127,6 +125,11 @@ installer and are not listed. The status is one of two:
 
 | Released | Version | Advisory | What changed | Status |
 |---|---|---|---|---|
+| 2026-12-20 | 4.22.2 | RUSTSEC-2026-0650 | serde_json 1.0.150 to 1.0.157 | Affected, fixed. As a crash only: a document whose JSON front matter was built for this flaw could make Constly quit when it was exported through Pandoc (Word, ODT, RTF, LaTeX or EPUB), or exported from the command line, PDF included. The flaw ran nothing and read nothing. |
+| 2026-12-20 | 4.22.2 | RUSTSEC-2026-0649, -0659 | serde_json, same update | Not affected. The first needs code that reads a raw JSON value out of an already parsed map, the second a map keyed by true or false. Neither Constly's code nor the libraries it uses do either. |
+| 2026-12-20 | 4.22.2 | RUSTSEC-2026-0620 | curve25519-dalek 4.1.3 to 5.1.0 | Not affected. In 4.1.3 the affected code is compiled only by a nightly Rust compiler, and every Constly installer is built with the stable one. |
+| 2026-12-20 | 4.22.2 | GHSA-hrxw-jjj6-2g2j, GHSA-qm7q-q8h9-jg8q | DOMPurify 3.4.17 to 3.5.0 | Not affected. Both are flaws in one option of the sanitizer, `SAFE_FOR_TEMPLATES`. Constly never switches it on, and neither does the diagram library, the only other code in Constly that calls the sanitizer. |
+| 2026-12-20 | 4.22.2 | GHSA-p4f5-76q4-ffq7 | vite 7.3.7 to 7.3.8 | Not affected. The flaw is in Vite's development server, which is in no Constly installer. The only Vite code in Constly is a few small helpers that load the app's own script and style files, and the fix did not change them. |
 | 2026-11-30 | 4.21.0 | RUSTSEC-2026-0594 | cookie 0.18.1 to 0.18.3 | Not affected. Only the library's private cookie jar was affected, and that feature is not compiled into Constly. |
 | 2026-11-30 | 4.21.0 | RUSTSEC-2026-0486 (GHSA-jh2m-fhpj-3vr7) | rustix 1.1.4 to 1.1.6 | Not affected. The advisory is about reading extended file attributes with an empty buffer. Constly only wrote them, when it unpacked an archive. |
 | 2026-11-30 | 4.21.0 | RUSTSEC-2026-0190 | anyhow 1.0.102 to 1.0.105 | Fixed by update. |
