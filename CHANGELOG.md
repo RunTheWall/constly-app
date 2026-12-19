@@ -3,6 +3,25 @@
 What is new in each release of Constly. Download the latest at
 [constly.com/download](https://constly.com/download).
 
+## 4.22.2 (2026-12-20)
+
+- UTF-16 files open, and save back in the same encoding. That covers
+  what Windows PowerShell's `>` writes. Folder search, the git marks and
+  `constly export` read them too.
+- A selection is drawn in your theme's selection colour and stays
+  highlighted however far you scroll, after ⌘A or a long drag. In Vim
+  mode, visual selections are drawn the same way.
+- Prices read as prices: a line like "~$500 a week, ~$80 a day" stays
+  text in the editor and in a PDF, and formulas like `$x$` work as
+  always.
+- The three built-in themes are now named Constly Light, Constly Sepia
+  and Constly Dark. The colours are the same, and your chosen theme
+  stays chosen.
+- An image whose path is written in angle brackets, which is how VS Code
+  writes a path with spaces, shows in the editor.
+- On macOS, ⌘W closes Settings when Settings is in front.
+- A handful of smaller fixes and polish.
+
 ## 4.21.0 (2026-11-30)
 
 - Select text and a formatting bar appears beside it: Bold, Italic,
